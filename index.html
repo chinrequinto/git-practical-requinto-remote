@@ -14,7 +14,44 @@
         <input type="submit" value="Submit">
         <br><br>
         <p id="parag1">This is my practical examinatation</p>
-        <button>Alert Me</button>
-        <button>Change Color</button>
+        <button id="btn1">Alert Me</button>
+        <button id="btn2">Change Color</button>
 </body>
+     <script>
+        let defusername = "admin";
+        let defpassword = "addmin123";
+        let btnsubmit = document.querySelector("#submit");
+
+        const paragraph = document.getElementById("parag1");
+        const buttons = document.querySelectorAll("button");
+
+        let checkedloggedin = localStorage.getItem ("loggedIn");
+        if(checkedloggedin){
+            window.location.href = "";
+        }
+
+        btnsubmit.addEventListener("click", function(){
+            let txtusername = document.querySelector("#username").value;
+            let txtpassword = document.querySelector("#password").value;
+
+            let trimmedusername = txtusername.trim();
+            let trimmedpassword = txtpassword.trim();
+
+            if(trimmedusername === "" || trimmedpassword === ""){
+                alert("Username and password are required");
+            }else{
+                if(defusername === trimmedusername && defpassword === trimmedpassword){
+                    localStorage.setItem("loggedIn", true);
+                    localStorage.setItem("username", defusername);
+                     window.location.href = "";
+                }else{
+                     alert("Incorrect username and password!");
+                }
+            }
+        });
+
+        
+
+        
+    </script>
 </html>
